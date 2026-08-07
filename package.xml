@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>mocap_to_px4</name>
+  <version>0.0.0</version>
+  <description>Publishes mocap-style visual odometry messages to PX4.</description>
+  <maintainer email="rnunna1@jh.edu">Rahul Nunna</maintainer>
+  <license>TODO: License declaration</license>
+
+  <depend>rclpy</depend>
+  <depend>px4_msgs</depend>
+  <depend>mocap4r2_msgs</depend>
+  <depend>python3-numpy</depend>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
