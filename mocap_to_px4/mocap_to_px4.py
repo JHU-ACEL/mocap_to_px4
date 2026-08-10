@@ -8,6 +8,14 @@ from rclpy.qos import QoSProfile, QoSReliabilityPolicy, QoSHistoryPolicy, QoSDur
 import socket, re
 import numpy as np
 
+# Helper function to get the message version suffix
+# The correct message version is directly inferred from the message definition
+def get_message_name_version(msg_class):
+    if msg_class.MESSAGE_VERSION == 0:
+        return ""
+    return f"_v{msg_class.MESSAGE_VERSION}"
+
+
 class MyPublisher(Node):
     def __init__(self):
         super().__init__('vehicle_mocap_odom')
@@ -39,7 +47,7 @@ class MyPublisher(Node):
 
         self.publisher_ = self.create_publisher(VehicleOdometry,
             #f"/{namespace}/fmu/in/vehicle_mocap_odometry",
-            f"/fmu/in/vehicle_visual_odometry",
+            f"/fmu/in/vehicle_visual_odometry{get_message_name_version(VehicleOdometry)}",
             qos_profile_pub
         )
         self.vehicle_pose_pub = self.create_publisher(
@@ -56,14 +64,14 @@ class MyPublisher(Node):
         self.attitude_sub = self.create_subscription(
             VehicleAttitude,
             #f"/{namespace}/fmu/out/vehicle_attitude",
-            f"/fmu/out/vehicle_attitude",
+            f"/fmu/out/vehicle_attitude{get_message_name_version(VehicleAttitude)}",
             self.vehicle_attitude_callback,
             qos_profile_sub,
         )
         self.local_position_sub = self.create_subscription(
             VehicleLocalPosition,
             #f"/{namespace}/fmu/out/vehicle_local_position",
-            f"/fmu/out/vehicle_local_position_v1",
+            f"/fmu/out/vehicle_local_position{get_message_name_version(VehicleLocalPosition)}",
             self.vehicle_local_position_callback,
             qos_profile_sub
         )
