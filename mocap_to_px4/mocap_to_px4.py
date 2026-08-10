@@ -22,9 +22,6 @@ class MyPublisher(Node):
             namespace = socket.gethostname()
             namespace = re.sub(r'[^a-zA-Z0-9_~{}]', '_', namespace)
 
-        # Store rigid body target name as a string
-        self.target_name = str(self.get_parameter('rigid_body_id').value)
-
         # QoS profiles
         qos_profile_pub = QoSProfile(
             reliability=QoSReliabilityPolicy.BEST_EFFORT,
@@ -73,7 +70,8 @@ class MyPublisher(Node):
 
         timer_period = 0.01  # seconds
         self.got_odom = False
-        self.target_name = '10' # rigid body id
+        #self.target_name = '10' # rigid body id
+        self.target_name = str(self.get_parameter('rigid_body_id').value)
         self.pose = PoseStamped()
         self.rigid_bodies = RigidBodies()
         self.vehicle_attitude = np.array([1.0, 0.0, 0.0, 0.0])
