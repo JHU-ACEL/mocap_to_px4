@@ -53,7 +53,7 @@ def generate_launch_description() -> LaunchDescription:
         output='screen',
         parameters=[
             {
-                'rigid_body_id': LaunchConfiguration('rigid_body_id'),
+                'rigid_body_id': ParameterValue(LaunchConfiguration('rigid_body_id'), value_type=str)
             }
         ],
     )
