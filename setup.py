@@ -14,7 +14,7 @@ setup(
         ('share/' + package_name, ['package.xml']),
         (os.path.join('share', package_name, 'launch'), glob('launch/*.launch.py')),
     ],
-    install_requires=['setuptools', 'numpy'],
+    install_requires=['setuptools', 'pyquaternion'],
     zip_safe=True,
     maintainer='rnunna1',
     maintainer_email='rnunna1@jh.edu',
