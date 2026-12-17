@@ -1,16 +1,9 @@
-from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument
-from launch.actions import EmitEvent
-from launch.actions import RegisterEventHandler
+from launch import LaunchDescription                                                                                
+from launch.actions import DeclareLaunchArgument                                                                    
 from launch.actions import SetEnvironmentVariable
-from launch.events.matchers import matches_action
 from launch.substitutions import LaunchConfiguration
-from launch_ros.actions import LifecycleNode
 from launch_ros.actions import Node
-from launch_ros.event_handlers import OnStateTransition
-from launch_ros.events.lifecycle import ChangeState
 from launch_ros.parameter_descriptions import ParameterValue
-from lifecycle_msgs.msg import Transition
 
 
 LAUNCH_ARGUMENTS = (
@@ -22,21 +15,26 @@ LAUNCH_ARGUMENTS = (
 
 def _launch_arguments() -> list[DeclareLaunchArgument]:
     return [
-        DeclareLaunchArgument(name, default_value=default)
+        DeclareLaunchArgument(name, default_value=default) 
         for name, default in LAUNCH_ARGUMENTS
     ]
 
 
-def generate_launch_description() -> LaunchDescription:
-    driver_node = LifecycleNode(
+
+def generate_launch_description() -> LaunchDescription:                                                             
+    # MOCAP4ROS2 2.0 OptiTrack driver. It configures and activates itself (autostart),
+    # and converts Motive's default Y-up stream to Z-up (up_axis).
+    driver_node = Node(
         package='mocap4r2_optitrack_driver',
-        executable='mocap4r2_optitrack_driver_main',
-        name='mocap4r2_optitrack_driver_node',
+        executable='optitrack_driver',
+        name='optitrack_driver',
         namespace='',
         output='screen',
         parameters=[
             {
-                'connection_type': 'Multicast',
+                'autostart': 'activate',
+                'up_axis': 'y',
+                'connection_type': 'multicast',
                 'server_address': LaunchConfiguration('server_address'),
                 'local_address': LaunchConfiguration('local_address'),
                 'multicast_address': '239.255.42.99',
@@ -58,28 +56,6 @@ def generate_launch_description() -> LaunchDescription:
         ],
     )
 
-    configure_driver = EmitEvent(
-        event=ChangeState(
-            lifecycle_node_matcher=matches_action(driver_node),
-            transition_id=Transition.TRANSITION_CONFIGURE,
-        )
-    )
-
-    activate_driver = RegisterEventHandler(
-        OnStateTransition(
-            target_lifecycle_node=driver_node,
-            goal_state='inactive',
-            entities=[
-                EmitEvent(
-                    event=ChangeState(
-                        lifecycle_node_matcher=matches_action(driver_node),
-                        transition_id=Transition.TRANSITION_ACTIVATE,
-                    )
-                )
-            ],
-        )
-    )
-
     return LaunchDescription(
         [
             SetEnvironmentVariable('RCUTILS_LOGGING_USE_STDOUT', '1'),
@@ -87,7 +63,6 @@ def generate_launch_description() -> LaunchDescription:
             *_launch_arguments(),
             driver_node,
             adapter_node,
-            activate_driver,
-            configure_driver,
         ]
     )
+
