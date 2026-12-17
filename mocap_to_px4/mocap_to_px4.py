@@ -87,7 +87,7 @@ class MyPublisher(Node):
         self.vehicle_local_velocity = np.array([0.0, 0.0, 0.0])                                                     
         self.timer = self.create_timer(timer_period, self.publish_message)      
 
-    def publish_message(self):                                                                     14:01:51 [10/210]
+    def publish_message(self): 
         if self.got_odom:
             msg = VehicleOdometry()
 
