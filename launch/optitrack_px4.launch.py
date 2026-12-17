@@ -33,7 +33,6 @@ def generate_launch_description() -> LaunchDescription:
         parameters=[
             {
                 'autostart': 'activate',
-                'up_axis': 'y',
                 'connection_type': 'multicast',
                 'server_address': LaunchConfiguration('server_address'),
                 'local_address': LaunchConfiguration('local_address'),
